@@ -11144,6 +11144,7 @@ const RACE_VOICE = {
 };
 
 const VOICE_SETTINGS = {
+  enabled: false, // owner (2026-12-02): voices off for now; set true to bring them back (and the Voices switch)
   volume: 1,
   banterGap: 6, // s between spoken companion banter lines
   banterChance: 0.6, // share of banter lines that get spoken (the rest stay as bubbles)
@@ -11191,7 +11192,7 @@ class Voice {
     }
   }
 
-  get available() { return !!synth(); }
+  get available() { return VOICE_SETTINGS.enabled && !!synth(); }
 
   setMuted(m) {
     this.muted = m;
@@ -11204,7 +11205,7 @@ class Voice {
   /** Phones only allow speech that starts inside a tap: speak a silent line on the first one. */
   unlock() {
     const s = synth();
-    if (!s || this.unlocked) return;
+    if (!VOICE_SETTINGS.enabled || !s || this.unlocked) return;
     this.unlocked = true;
     try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; s.speak(u); } catch { /* not supported */ }
   }
@@ -11241,7 +11242,7 @@ class Voice {
    * opts.interrupt cuts off whatever is playing (the intro does this between its beats).
    */
   speak(text, who = 'narrator', { priority = null, interrupt = false } = {}) {
-    if (this.muted || this.game.debugNoVoice) return false;
+    if (!VOICE_SETTINGS.enabled || this.muted || this.game.debugNoVoice) return false;
     const line = speakable(text);
     if (!line) return false;
     const st = this.settings(who);
@@ -17853,6 +17854,7 @@ class LookPreview {
 
 
 
+
 /** Icons for a unit's active status effects (stacks shown as a number). */
 function statusIcons(u) {
   if (!u.status) return '';
@@ -17955,6 +17957,7 @@ class UI {
     showSfx();
     $('#panel-sfx').addEventListener('click', () => { game.music.start(); game.sfx?.toggleMute(); showSfx(); game.sfx?.play('coin'); });
     // spoken voices have their own switch too
+    $('#panel-voice').classList.toggle('hidden', !VOICE_SETTINGS.enabled); // voices are switched off for now
     const showVoice = () => { $('#panel-voice').textContent = game.voice?.muted ? '🤐 Voices off' : '🗣️ Voices on'; };
     showVoice();
     $('#panel-voice').addEventListener('click', () => { game.voice?.toggleMute(); showVoice(); game.voice?.speak('Voices on.', 'announcer'); });

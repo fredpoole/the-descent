@@ -8,8 +8,8 @@ target (portrait or landscape), and it works on laptops too.
 - No accounts, no installs, nothing to download.
 - Your crawlers and progress are saved in your own browser on your own device. Switching devices,
   clearing browser data or using a private window starts you over.
-- Sound starts after your first tap. On iPhone, turn the silent switch off to hear music and voices.
-- Music, sound effects and voices each have an on/off switch in the Party menu.
+- Sound starts after your first tap. On iPhone, turn the silent switch off to hear the music and sound effects.
+- Music and sound effects each have an on/off switch in the Party menu.
 
 ## Controls
 
